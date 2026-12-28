@@ -18,7 +18,7 @@ logger = logging.getLogger("uvicorn.error")
 USE_STUB = os.getenv("USE_STUB_LLM", "true").lower() == "true"
 MODEL = os.getenv("OPENAI_MODEL", "gpt-6-luna")
 CACHE_MODEL = "stub" if USE_STUB else MODEL  # keeps stub answers separate
-MAX_ATTEMPTS = 4
+MAX_ATTEMPTS = 2
 
 STUB_DELAY_SECONDS = 2
 STUB_ANSWER = "Stub answer"
