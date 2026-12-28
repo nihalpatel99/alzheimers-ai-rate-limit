@@ -1,0 +1,53 @@
+/* Colours come from the forget-me-not, the flower used as a dementia symbol. */
+:root {
+  --ink: #14213d;
+  --ink-soft: #4a5876;
+  --petal: #2b59a8;
+  --petal-pale: #e6eefb;
+  --centre: #ffd23f;
+  --paper: #ffffff;
+  --alert: #a3242b;
+
+  font: 18px/1.6 'Atkinson Hyperlegible', Verdana, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+p,
+ul,
+blockquote {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+button,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}

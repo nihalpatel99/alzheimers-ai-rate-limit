@@ -1,0 +1,55 @@
+services:
+  api:
+    build: ./backend
+    ports: ["8000:8000"]
+    env_file: .env
+    environment: &backend_env
+      REDIS_URL: redis://redis:6379/0
+      QDRANT_URL: http://qdrant:6333
+      WATCHFILES_FORCE_POLLING: "true"   # makes reload work on Windows
+      FASTEMBED_CACHE_PATH: /models      # added for fastembed to work on Windows
+    volumes: &backend_volumes
+      - ./backend:/app
+      - uploads:/data/uploads
+      - models:/models   
+    depends_on: &backend_deps
+      redis: { condition: service_healthy }
+      qdrant: { condition: service_started }
+
+  worker:
+    build: ./backend
+    command: rq worker --url redis://redis:6379/0 ingest
+    env_file: .env
+    environment: *backend_env
+    volumes: *backend_volumes
+    depends_on: *backend_deps
+
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 5
+
+  qdrant:
+    image: qdrant/qdrant:latest   # pin a version once it works
+    ports: ["6333:6333"]
+    volumes: ["qdrant_data:/qdrant/storage"]
+
+  frontend:
+    build: ./frontend
+    ports: ["5173:5173"]
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+  locust:
+    image: locustio/locust:2.48.0
+    profiles: ["loadtest"]   # only runs when you ask for it
+    working_dir: /mnt/locust
+    volumes:
+      - ./loadtest:/mnt/locust
+
+volumes:
+  uploads:
+  qdrant_data:
+  models:

@@ -1,0 +1,278 @@
+.app {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  height: 100dvh;
+}
+
+/* Sidebar */
+aside {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 32px 24px;
+  overflow-y: auto;
+  background: var(--petal-pale);
+}
+
+h1 {
+  font-size: 30px;
+  line-height: 1.15;
+}
+
+h2 {
+  font-size: 18px;
+}
+
+.upload {
+  display: block;
+  margin-top: 12px;
+  padding: 10px 16px;
+  border: 2px solid var(--petal);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--petal);
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+}
+
+/* hidden visually, but still reachable by keyboard */
+.upload input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.upload:focus-within {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.upload:has(input:disabled) {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.hint,
+.notice,
+.documents li {
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+
+.hint {
+  margin-top: 6px;
+}
+
+.documents li {
+  display: flex;
+  flex-direction: column;
+  margin-top: 16px;
+}
+
+.document-name {
+  color: var(--ink);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.documents li.error {
+  color: var(--alert);
+}
+
+.notice {
+  margin-top: auto;
+}
+
+/* Conversation */
+main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 40px 48px;
+}
+
+.messages > * {
+  max-width: 680px;
+}
+
+.empty {
+  font-size: 24px;
+  line-height: 1.45;
+}
+
+.exchange {
+  padding-bottom: 48px;
+}
+
+.question {
+  margin-bottom: 12px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.answer {
+  white-space: pre-wrap;
+}
+
+.pending {
+  color: var(--ink-soft);
+}
+
+.citation,
+.source-number {
+  display: inline-block;
+  min-width: 24px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--centre);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 24px;
+  text-align: center;
+}
+
+.citation {
+  margin: 0 2px;
+}
+
+.citation[aria-expanded='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.sources {
+  margin-top: 20px;
+}
+
+.sources li button {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  width: 100%;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.sources li button:hover .source-name {
+  text-decoration: underline;
+}
+
+.source-name {
+  color: var(--petal);
+  overflow-wrap: anywhere;
+}
+
+.source-page {
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.sources blockquote {
+  margin: 4px 0 12px 34px;
+  padding: 16px;
+  border-radius: 8px;
+  background: var(--petal-pale);
+  font-size: 16px;
+}
+
+.error p {
+  color: var(--alert);
+}
+
+.error button {
+  margin-top: 8px;
+  padding: 6px 14px;
+  border: 2px solid var(--petal);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--petal);
+  font-weight: 700;
+}
+
+/* Chat box */
+.chat-box {
+  padding: 16px 48px 28px;
+}
+
+.chat-box label {
+  font-weight: 700;
+}
+
+.chat-box-row {
+  display: flex;
+  gap: 12px;
+  max-width: 680px;
+  margin-top: 6px;
+}
+
+.chat-box textarea {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 14px;
+  border: 2px solid var(--ink-soft);
+  border-radius: 8px;
+  background: var(--paper);
+  resize: none;
+}
+
+.wait {
+  max-width: 680px;
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--centre);
+}
+
+.error button:disabled {
+  opacity: 0.5;
+}
+.primary {
+  padding: 0 28px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--petal);
+  color: var(--paper);
+  font-weight: 700;
+}
+
+.primary:disabled {
+  background: var(--ink-soft);
+}
+
+@media (max-width: 760px) {
+  .app {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+
+  aside {
+    gap: 12px;
+    max-height: 40dvh;
+    padding: 16px 20px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+
+  .messages {
+    padding: 24px 20px;
+  }
+
+  .chat-box {
+    padding: 12px 20px 20px;
+  }
+}
