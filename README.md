@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/nihalpatel99/alzheimers-ai-rate-limit/actions/workflows/ci.yml/badge.svg)](https://github.com/nihalpatel99/alzheimers-ai-rate-limit/actions/workflows/ci.yml)
 
+Demo link: https://drive.google.com/file/d/19oqWenvulf-4iu4lX-Wf69KuPGIqy4Xx/view?usp=sharing
+
 A web app that answers questions about Alzheimer's disease from PDFs you upload. Each answer cites the document and page it came from.
 
 The project focuses on what happens around the LLM call: caching, rate limiting, retries, safe upload retries and background processing, with load tests to measure the effect of the cache.
